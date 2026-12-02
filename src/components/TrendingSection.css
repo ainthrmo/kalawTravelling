@@ -1,0 +1,46 @@
+/* Horizontal scroll-snap track, hidden scrollbar, and accessible focus rings */
+
+.trending-section .trending-track {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* Extra padding keeps slide shadow-xl from clipping inside the scroll track */
+  padding: 1rem 1rem 1.75rem;
+  margin: -1rem -1rem -1.75rem;
+  border-radius: 0.75rem;
+}
+
+.trending-section .trending-track::-webkit-scrollbar {
+  display: none;
+}
+
+.trending-section .trending-track.trending-track-reduced {
+  scroll-behavior: auto;
+}
+
+.trending-section .trending-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* 3px solid warm amber focus ring with 3px offset on all buttons and the slide track */
+.trending-section .trending-track:focus-visible,
+.trending-section .trending-nav-btn:focus-visible,
+.trending-section .trending-indicator-btn:focus-visible {
+  outline: 3px solid #92400e;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trending-section .trending-track {
+    scroll-behavior: auto;
+  }
+}
