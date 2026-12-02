@@ -4,7 +4,7 @@ export const trendingDestinations = [
     title: "Kalaw",
     description:
       "Follow pine-lined trails, cool highland weather, and take in peaceful views across the Shan hills.",
-    imageUrl: "/images/trending/kalaw.jpg",
+    imageUrl: "/images/trending/kalaw.webp",
     imageAlt: "Misty forest and highland hills in Kalaw, Shan State, Myanmar",
   },
   {
@@ -12,7 +12,7 @@ export const trendingDestinations = [
     title: "Bagan",
     description:
       "Explore ancient brick temples rising above the Bagan plains as evening light settles across the pagodas.",
-    imageUrl: "/images/trending/bagan.jpg",
+    imageUrl: "/images/trending/bagan.webp",
     imageAlt: "Ancient brick temples across the Old Bagan plains, Myanmar",
   },
   {
@@ -20,7 +20,7 @@ export const trendingDestinations = [
     title: "Inle Lake",
     description:
       "Experience floating gardens, leg-rowing fishermen, and traditional stilt-house villages across serene waters.",
-    imageUrl: "/images/trending/inle-lake.jpg",
+    imageUrl: "/images/trending/inle-lake.webp",
     imageAlt: "Traditional leg-rowing fisherman on a wooden boat at Inle Lake, Myanmar",
   },
   {
@@ -28,7 +28,7 @@ export const trendingDestinations = [
     title: "Hpa-An",
     description:
       "Discover dramatic limestone karst mountains, sacred natural caves, and calm waters surrounding Mount Zwegabin.",
-    imageUrl: "/images/trending/hpaan.jpg",
+    imageUrl: "/images/trending/hpaan.webp",
     imageAlt: "Mount Zwegabin limestone karst rising above green fields in Hpa-An, Myanmar",
   },
 ];

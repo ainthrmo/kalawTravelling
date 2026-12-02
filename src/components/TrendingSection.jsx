@@ -103,11 +103,17 @@ function TrendingSection({ items = [] }) {
   useEffect(() => {
     const track = trackRef.current;
     if (!track || items.length === 0) return;
-    const targetLeft = getSlideScrollLeft(track, activeIndex);
+
+    const nextActiveIndex = items.findIndex((item) => item.id === activeId);
+    const resolvedIndex = nextActiveIndex >= 0 ? nextActiveIndex : 0;
+    const targetLeft = getSlideScrollLeft(track, resolvedIndex);
+
     if (Math.abs(track.scrollLeft - targetLeft) > 4) {
       track.scrollTo({ left: targetLeft, behavior: "auto" });
     }
-  }, [items, activeIndex]);
+    // Only re-sync when the items list itself changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items]);
 
   useEffect(() => {
     return () => {
@@ -194,7 +200,15 @@ function TrendingSection({ items = [] }) {
   };
 
   const handleImageError = (id) => {
-    setImageErrorMap((prev) => ({ ...prev, [id]: true }));
+    setImageErrorMap((prev) =>
+      prev[id] ? prev : { ...prev, [id]: "fallback" }
+    );
+  };
+
+  const handleFallbackError = (id) => {
+    setImageErrorMap((prev) =>
+      prev[id] === "failed" ? prev : { ...prev, [id]: "failed" }
+    );
   };
 
   const headerContainerVariants = {
@@ -258,26 +272,34 @@ function TrendingSection({ items = [] }) {
             onScroll={handleScroll}
           >
             {items.map((item, index) => {
-              const hasFailed = Boolean(imageErrorMap[item.id]);
-              const imageCellContent = hasFailed ? (
-                <div
-                  className="size-full flex flex-col items-center justify-center gap-2 bg-[#f5f5f4] text-[#78716c] p-6"
-                  role="img"
-                  aria-label={item.imageAlt || `${item.title} placeholder`}
-                >
-                  <ImagePlaceholderIcon />
-                  <span className="text-sm font-medium text-[#57534e]">
-                    {item.title}
-                  </span>
-                </div>
-              ) : (
-                <img
-                  src={item.imageUrl}
-                  alt={item.imageAlt}
-                  className="size-full object-cover object-center"
-                  onError={() => handleImageError(item.id)}
-                />
-              );
+              const errorState = imageErrorMap[item.id];
+              const imageCellContent =
+                errorState === "failed" ? (
+                  <div
+                    className="size-full flex flex-col items-center justify-center gap-2 bg-[#f5f5f4] text-[#78716c] p-6"
+                    role="img"
+                    aria-label={item.imageAlt || `${item.title} placeholder`}
+                  >
+                    <ImagePlaceholderIcon />
+                    <span className="text-sm font-medium text-[#57534e]">
+                      {item.title}
+                    </span>
+                  </div>
+                ) : errorState === "fallback" ? (
+                  <img
+                    src="/images/trending/fallback.jpg"
+                    alt={item.imageAlt || item.title}
+                    className="size-full object-cover object-center"
+                    onError={() => handleFallbackError(item.id)}
+                  />
+                ) : (
+                  <img
+                    src={item.imageUrl}
+                    alt={item.imageAlt}
+                    className="size-full object-cover object-center"
+                    onError={() => handleImageError(item.id)}
+                  />
+                );
 
               return (
                 <article
@@ -339,7 +361,7 @@ function TrendingSection({ items = [] }) {
                 <button
                   type="button"
                   onClick={goToPrevious}
-                  aria-disabled={isFirstSlide}
+                  disabled={isFirstSlide}
                   aria-label="Previous destination"
                   className={`trending-nav-btn size-11 rounded-full bg-[#b45309] text-white inline-flex items-center justify-center transition-colors ${
                     isFirstSlide
@@ -353,7 +375,7 @@ function TrendingSection({ items = [] }) {
                 <button
                   type="button"
                   onClick={goToNext}
-                  aria-disabled={isLastSlide}
+                  disabled={isLastSlide}
                   aria-label="Next destination"
                   className={`trending-nav-btn size-11 rounded-full bg-[#b45309] text-white inline-flex items-center justify-center transition-colors ${
                     isLastSlide
